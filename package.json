@@ -1,0 +1,14 @@
+{
+  "name": "cryo-bellows",
+  "version": "1.0.0",
+  "description": "2D HTML5 Canvas cryogenic vault action game with frost-valve bellows, linked hearths, EMP lockouts, and brittle frost fractures across 5 levels and 30 phases.",
+  "main": "src/main.js",
+  "scripts": {
+    "test": "node --test tests/verify.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/raksshav-oss/Cryo_Bellows.git"
+  },
+  "license": "MIT"
+}
