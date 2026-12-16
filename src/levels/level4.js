@@ -1,0 +1,242 @@
+(function (root) {
+  const CB = (root.CryoBellows = root.CryoBellows || {});
+  CB.LevelsData = CB.LevelsData || {};
+
+  CB.LevelsData.level4 = [
+    {
+      level: 4,
+      phase: 19,
+      levelName: 'Level 4: Sub-Zero Resonance Chamber',
+      name: 'Phase 19 — Harmonic Drafts',
+      hint: 'Sub-Zero Chamber: High-speed shards and rapid cooling. Use DASH between bladders!',
+      sustainTarget: 10,
+      linkTransferRate: 0.12,
+      playerSpawn: { x: 640, y: 470 },
+      hearths: [
+        { id: 'A', x: 300, y: 205, initialTemp: 47, targetMin: 68, coolRate: 3.0 },
+        { id: 'B', x: 980, y: 205, initialTemp: 47, targetMin: 68, coolRate: 3.0 },
+        { id: 'C', x: 640, y: 560, initialTemp: 45, targetMin: 68, coolRate: 3.0 },
+      ],
+      hearthLinks: [
+        ['A', 'B'],
+        ['A', 'C'],
+        ['B', 'C'],
+      ],
+      valves: [
+        { id: 'V1', x: 430, y: 375, routes: ['A', 'C', 'B'], initialIndex: 0, label: 'VALVE-1' },
+        { id: 'V2', x: 850, y: 375, routes: ['B', 'C', 'A'], initialIndex: 0, label: 'VALVE-2' },
+      ],
+      bladders: [
+        { id: 'B1', x: 205, y: 495, valveId: 'V1', power: 30, label: 'BLADDER-1' },
+        { id: 'B2', x: 1075, y: 495, valveId: 'V2', power: 30, label: 'BLADDER-2' },
+      ],
+      emp: { enabled: true, interval: 6.6, initialDelay: 4.5, lockDuration: 4.5, x: 640, y: 375 },
+      fractures: [
+        { id: 'F1', kind: 'moving', x: 320, y: 320, vx: 195, vy: 105, radius: 22 },
+        { id: 'F2', kind: 'moving', x: 960, y: 320, vx: -195, vy: 105, radius: 22 },
+        { id: 'F3', kind: 'patrol', x: 640, y: 350, ampX: 140, ampY: 65, freq: 1.9, phaseOffset: 0, radius: 22 },
+      ],
+    },
+    {
+      level: 4,
+      phase: 20,
+      levelName: 'Level 4: Sub-Zero Resonance Chamber',
+      name: 'Phase 20 — Resonance Ring',
+      hint: 'Four hearths form a resonance ring. Rotate valves clockwise before EMP triggers!',
+      sustainTarget: 11,
+      linkTransferRate: 0.14,
+      playerSpawn: { x: 640, y: 380 },
+      hearths: [
+        { id: 'A', x: 340, y: 195, initialTemp: 48, targetMin: 68, coolRate: 2.8 },
+        { id: 'B', x: 940, y: 195, initialTemp: 48, targetMin: 68, coolRate: 2.8 },
+        { id: 'C', x: 940, y: 565, initialTemp: 48, targetMin: 68, coolRate: 2.8 },
+        { id: 'D', x: 340, y: 565, initialTemp: 48, targetMin: 68, coolRate: 2.8 },
+      ],
+      hearthLinks: [
+        ['A', 'B'],
+        ['B', 'C'],
+        ['C', 'D'],
+        ['D', 'A'],
+      ],
+      valves: [
+        { id: 'V1', x: 460, y: 290, routes: ['A', 'D'], initialIndex: 0, label: 'VALVE-W' },
+        { id: 'V2', x: 820, y: 290, routes: ['B', 'C'], initialIndex: 0, label: 'VALVE-E' },
+        { id: 'V3', x: 640, y: 470, routes: ['C', 'D', 'A', 'B'], initialIndex: 0, label: 'VALVE-CORE' },
+      ],
+      bladders: [
+        { id: 'B1', x: 195, y: 380, valveId: 'V1', power: 30, label: 'BLADDER-W' },
+        { id: 'B2', x: 1085, y: 380, valveId: 'V2', power: 30, label: 'BLADDER-E' },
+        { id: 'B3', x: 640, y: 350, valveId: 'V3', power: 31, label: 'BLADDER-C' },
+      ],
+      emp: { enabled: true, interval: 6.4, initialDelay: 4.5, lockDuration: 4.5, x: 640, y: 250 },
+      fractures: [
+        { id: 'F1', kind: 'patrol', x: 640, y: 245, ampX: 200, ampY: 35, freq: 1.85, phaseOffset: 0, radius: 22 },
+        { id: 'F2', kind: 'patrol', x: 640, y: 525, ampX: 200, ampY: 35, freq: 1.85, phaseOffset: Math.PI, radius: 22 },
+        { id: 'F3', kind: 'cycling', x: 460, y: 465, radius: 24, cyclePeriod: 4.4, telegraphDuration: 1.1, activeDuration: 2.1, cycleOffset: 0.3 },
+        { id: 'F4', kind: 'cycling', x: 820, y: 465, radius: 24, cyclePeriod: 4.4, telegraphDuration: 1.1, activeDuration: 2.1, cycleOffset: 2.5 },
+      ],
+    },
+    {
+      level: 4,
+      phase: 21,
+      levelName: 'Level 4: Sub-Zero Resonance Chamber',
+      name: 'Phase 21 — Cryo Crosswinds',
+      hint: 'Diagonal frost projectiles sweep across the chamber. Use valve pillars as mental anchors.',
+      sustainTarget: 11,
+      linkTransferRate: 0.13,
+      playerSpawn: { x: 640, y: 495 },
+      hearths: [
+        { id: 'A', x: 250, y: 200, initialTemp: 47, targetMin: 69, coolRate: 3.0 },
+        { id: 'B', x: 640, y: 185, initialTemp: 45, targetMin: 69, coolRate: 3.1 },
+        { id: 'C', x: 1030, y: 200, initialTemp: 47, targetMin: 69, coolRate: 3.0 },
+      ],
+      hearthLinks: [
+        ['A', 'B'],
+        ['B', 'C'],
+        ['A', 'C'],
+      ],
+      valves: [
+        { id: 'V1', x: 400, y: 345, routes: ['A', 'B', 'C'], initialIndex: 0, label: 'VALVE-1' },
+        { id: 'V2', x: 640, y: 365, routes: ['B', 'A', 'C'], initialIndex: 0, label: 'VALVE-2' },
+        { id: 'V3', x: 880, y: 345, routes: ['C', 'B', 'A'], initialIndex: 0, label: 'VALVE-3' },
+      ],
+      bladders: [
+        { id: 'B1', x: 300, y: 545, valveId: 'V1', power: 30, label: 'BLADDER-1' },
+        { id: 'B2', x: 640, y: 560, valveId: 'V2', power: 30, label: 'BLADDER-2' },
+        { id: 'B3', x: 980, y: 545, valveId: 'V3', power: 30, label: 'BLADDER-3' },
+      ],
+      emp: { enabled: true, interval: 6.2, initialDelay: 4.2, lockDuration: 4.6, x: 640, y: 345 },
+      fractures: [
+        { id: 'F1', kind: 'moving', x: 200, y: 290, vx: 205, vy: 110, radius: 22 },
+        { id: 'F2', kind: 'moving', x: 1080, y: 290, vx: -205, vy: 110, radius: 22 },
+        { id: 'F3', kind: 'moving', x: 640, y: 250, vx: 155, vy: -125, radius: 22 },
+        { id: 'F4', kind: 'cycling', x: 520, y: 455, radius: 23, cyclePeriod: 4.2, telegraphDuration: 1.0, activeDuration: 2.1, cycleOffset: 0 },
+        { id: 'F5', kind: 'cycling', x: 760, y: 455, radius: 23, cyclePeriod: 4.2, telegraphDuration: 1.0, activeDuration: 2.1, cycleOffset: 2.1 },
+      ],
+    },
+    {
+      level: 4,
+      phase: 22,
+      levelName: 'Level 4: Sub-Zero Resonance Chamber',
+      name: 'Phase 22 — Shatter Lattice',
+      hint: 'A lattice of cycling fissures pulses around the central bladders. Time each compression burst!',
+      sustainTarget: 12,
+      linkTransferRate: 0.14,
+      playerSpawn: { x: 640, y: 380 },
+      hearths: [
+        { id: 'A', x: 320, y: 190, initialTemp: 47, targetMin: 70, coolRate: 2.9 },
+        { id: 'B', x: 960, y: 190, initialTemp: 47, targetMin: 70, coolRate: 2.9 },
+        { id: 'C', x: 960, y: 570, initialTemp: 47, targetMin: 70, coolRate: 2.9 },
+        { id: 'D', x: 320, y: 570, initialTemp: 47, targetMin: 70, coolRate: 2.9 },
+      ],
+      hearthLinks: [
+        ['A', 'B'],
+        ['B', 'C'],
+        ['C', 'D'],
+        ['D', 'A'],
+        ['A', 'C'],
+      ],
+      valves: [
+        { id: 'V1', x: 465, y: 300, routes: ['A', 'D', 'B'], initialIndex: 0, label: 'VALVE-W' },
+        { id: 'V2', x: 815, y: 300, routes: ['B', 'C', 'A'], initialIndex: 0, label: 'VALVE-E' },
+        { id: 'V3', x: 640, y: 485, routes: ['C', 'D'], initialIndex: 0, label: 'VALVE-S' },
+      ],
+      bladders: [
+        { id: 'B1', x: 190, y: 380, valveId: 'V1', power: 31, label: 'BLADDER-W' },
+        { id: 'B2', x: 1090, y: 380, valveId: 'V2', power: 31, label: 'BLADDER-E' },
+        { id: 'B3', x: 640, y: 245, valveId: 'V3', power: 31, label: 'BLADDER-N' },
+      ],
+      emp: { enabled: true, interval: 6.0, initialDelay: 4.0, lockDuration: 4.6, x: 640, y: 380 },
+      fractures: [
+        { id: 'F1', kind: 'cycling', x: 465, y: 440, radius: 24, cyclePeriod: 4.0, telegraphDuration: 1.0, activeDuration: 2.0, cycleOffset: 0 },
+        { id: 'F2', kind: 'cycling', x: 815, y: 440, radius: 24, cyclePeriod: 4.0, telegraphDuration: 1.0, activeDuration: 2.0, cycleOffset: 2.0 },
+        { id: 'F3', kind: 'patrol', x: 640, y: 380, ampX: 165, ampY: 85, freq: 2.0, phaseOffset: 0.7, radius: 22 },
+        { id: 'F4', kind: 'moving', x: 280, y: 450, vx: 195, vy: -115, radius: 21 },
+      ],
+    },
+    {
+      level: 4,
+      phase: 23,
+      levelName: 'Level 4: Sub-Zero Resonance Chamber',
+      name: 'Phase 23 — Overload Conduit',
+      hint: 'Only two high-output bladders feed four linked hearths. Keep both pumping at peak cadence!',
+      sustainTarget: 12,
+      linkTransferRate: 0.15,
+      playerSpawn: { x: 640, y: 380 },
+      hearths: [
+        { id: 'A', x: 640, y: 175, initialTemp: 48, targetMin: 70, coolRate: 2.8 },
+        { id: 'B', x: 310, y: 380, initialTemp: 47, targetMin: 70, coolRate: 2.8 },
+        { id: 'C', x: 970, y: 380, initialTemp: 47, targetMin: 70, coolRate: 2.8 },
+        { id: 'D', x: 640, y: 585, initialTemp: 48, targetMin: 70, coolRate: 2.8 },
+      ],
+      hearthLinks: [
+        ['A', 'B'],
+        ['A', 'C'],
+        ['B', 'D'],
+        ['C', 'D'],
+        ['B', 'C'],
+        ['A', 'D'],
+      ],
+      valves: [
+        { id: 'V1', x: 465, y: 380, routes: ['A', 'B', 'D', 'C'], initialIndex: 0, label: 'VALVE-W' },
+        { id: 'V2', x: 815, y: 380, routes: ['C', 'D', 'A', 'B'], initialIndex: 0, label: 'VALVE-E' },
+      ],
+      bladders: [
+        { id: 'B1', x: 185, y: 240, valveId: 'V1', power: 34, label: 'BLADDER-W' },
+        { id: 'B2', x: 1095, y: 520, valveId: 'V2', power: 34, label: 'BLADDER-E' },
+      ],
+      emp: { enabled: true, interval: 6.0, initialDelay: 4.0, lockDuration: 4.7, x: 640, y: 380 },
+      fractures: [
+        { id: 'F1', kind: 'moving', x: 400, y: 240, vx: 205, vy: 120, radius: 22 },
+        { id: 'F2', kind: 'moving', x: 880, y: 520, vx: -205, vy: -120, radius: 22 },
+        { id: 'F3', kind: 'patrol', x: 640, y: 380, ampX: 115, ampY: 115, freq: 2.05, phaseOffset: 0, radius: 22 },
+      ],
+    },
+    {
+      level: 4,
+      phase: 24,
+      levelName: 'Level 4: Sub-Zero Resonance Chamber',
+      name: 'Phase 24 — Resonance Collapse',
+      hint: 'Level 4 Finale: Hold 71% across all four hearths despite relentless EMP lockouts!',
+      sustainTarget: 13,
+      linkTransferRate: 0.15,
+      playerSpawn: { x: 640, y: 470 },
+      hearths: [
+        { id: 'A', x: 310, y: 195, initialTemp: 48, targetMin: 71, coolRate: 3.0 },
+        { id: 'B', x: 970, y: 195, initialTemp: 48, targetMin: 71, coolRate: 3.0 },
+        { id: 'C', x: 970, y: 565, initialTemp: 48, targetMin: 71, coolRate: 3.0 },
+        { id: 'D', x: 310, y: 565, initialTemp: 48, targetMin: 71, coolRate: 3.0 },
+      ],
+      hearthLinks: [
+        ['A', 'B'],
+        ['B', 'C'],
+        ['C', 'D'],
+        ['D', 'A'],
+        ['A', 'C'],
+        ['B', 'D'],
+      ],
+      valves: [
+        { id: 'V1', x: 455, y: 295, routes: ['A', 'B', 'D'], initialIndex: 0, label: 'VALVE-1' },
+        { id: 'V2', x: 825, y: 295, routes: ['B', 'C', 'A'], initialIndex: 0, label: 'VALVE-2' },
+        { id: 'V3', x: 640, y: 475, routes: ['C', 'D', 'A', 'B'], initialIndex: 0, label: 'VALVE-3' },
+      ],
+      bladders: [
+        { id: 'B1', x: 190, y: 380, valveId: 'V1', power: 32, label: 'BLADDER-1' },
+        { id: 'B2', x: 1090, y: 380, valveId: 'V2', power: 32, label: 'BLADDER-2' },
+        { id: 'B3', x: 640, y: 260, valveId: 'V3', power: 32, label: 'BLADDER-3' },
+      ],
+      emp: { enabled: true, interval: 5.8, initialDelay: 3.8, lockDuration: 4.8, x: 640, y: 380 },
+      fractures: [
+        { id: 'F1', kind: 'moving', x: 320, y: 360, vx: 210, vy: 110, radius: 22 },
+        { id: 'F2', kind: 'moving', x: 960, y: 360, vx: -210, vy: 110, radius: 22 },
+        { id: 'F3', kind: 'patrol', x: 640, y: 380, ampX: 195, ampY: 75, freq: 2.1, phaseOffset: 1.1, radius: 22 },
+        { id: 'F4', kind: 'cycling', x: 455, y: 465, radius: 23, cyclePeriod: 4.0, telegraphDuration: 1.0, activeDuration: 2.0, cycleOffset: 0.4 },
+        { id: 'F5', kind: 'cycling', x: 825, y: 465, radius: 23, cyclePeriod: 4.0, telegraphDuration: 1.0, activeDuration: 2.0, cycleOffset: 2.4 },
+      ],
+    },
+  ];
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = CB.LevelsData.level4;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : window);
