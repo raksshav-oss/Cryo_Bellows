@@ -194,6 +194,12 @@
       ctx.fillStyle = COL.textMain;
       ctx.font = 'bold 12px "Segoe UI", sans-serif';
       ctx.fillText(Math.round(h.temp) + '%', 0, -h.radius - 14);
+
+      if (state.colorblindMode) {
+        ctx.fillStyle = h.inZone ? COL.successGreen : h.critical ? COL.dangerRed : COL.forgeAmber;
+        ctx.font = 'bold 11px "Segoe UI", sans-serif';
+        ctx.fillText(h.inZone ? '[OK]' : h.critical ? '[CRIT!]' : '[LOW]', 0, h.radius + 18);
+      }
       ctx.restore();
     }
   }
@@ -278,6 +284,24 @@
         ctx.setLineDash([4, 4]);
         ctx.stroke();
         ctx.setLineDash([]);
+      }
+
+      const isEmpTarget =
+        !locked &&
+        state.emp &&
+        state.emp.enabled &&
+        state.emp.timer <= 2.2 &&
+        state.lastUsedValveId === v.id;
+      if (isEmpTarget) {
+        ctx.beginPath();
+        ctx.arc(0, 0, v.radius + 15, 0, Math.PI * 2);
+        ctx.strokeStyle = COL.empArc;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = COL.empArc;
+        ctx.font = 'bold 10px "Segoe UI", sans-serif';
+        ctx.fillText('EMP TARGET', 0, -v.radius - 26);
       }
 
       // Rotating bellows nozzle pointing at target hearth
@@ -395,6 +419,14 @@
         ctx.arc(0, 0, f.radius * 0.35, 0, Math.PI * 2);
         ctx.fillStyle = COL.fractureCore;
         ctx.fill();
+
+        if (state.colorblindMode) {
+          ctx.rotate(-f.angle);
+          ctx.textAlign = 'center';
+          ctx.fillStyle = COL.dangerRed;
+          ctx.font = 'bold 10px "Segoe UI", sans-serif';
+          ctx.fillText('ICE!', 0, f.radius + 14);
+        }
       }
 
       ctx.restore();
