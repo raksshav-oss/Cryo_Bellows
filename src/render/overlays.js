@@ -92,6 +92,29 @@
     ];
   }
 
+  function getPhaseWinButtons() {
+    return [
+      { id: 'next_phase', x: 440, y: 430, w: 400, h: 52, label: 'ADVANCE TO NEXT PHASE [SPACE / ENTER]', border: '#34d399', hoverBg: '#123d30' },
+      { id: 'restart', x: 440, y: 496, w: 192, h: 44, label: 'REPLAY [R]', border: '#f59e0b' },
+      { id: 'open_select', x: 648, y: 496, w: 192, h: 44, label: 'PHASE SELECT', border: '#38bdf8' },
+    ];
+  }
+
+  function getGameWinButtons() {
+    return [
+      { id: 'open_select', x: 440, y: 455, w: 400, h: 50, label: 'REPLAY ANY SECTOR (30 PHASES)', border: '#5eead4' },
+      { id: 'back_title', x: 440, y: 518, w: 400, h: 46, label: 'RETURN TO TITLE', border: '#94a3b8' },
+    ];
+  }
+
+  function getGameOverButtons() {
+    return [
+      { id: 'restart', x: 440, y: 432, w: 400, h: 52, label: 'INSTANT RESTART PHASE [R / SPACE]', border: '#f43f5e', hoverBg: '#3f1322' },
+      { id: 'open_select', x: 440, y: 498, w: 192, h: 44, label: 'PHASE SELECT', border: '#38bdf8' },
+      { id: 'back_title', x: 648, y: 498, w: 192, h: 44, label: 'TITLE SCREEN', border: '#94a3b8' },
+    ];
+  }
+
   function renderTitleScreen(ctx, state, mouse) {
     const C = CB.CONSTANTS;
     const COL = C.COLORS;
@@ -214,11 +237,158 @@
     }
   }
 
+  function renderStatsBlock(ctx, state, y) {
+    const COL = CB.CONSTANTS.COLORS;
+    const s = state.stats || {};
+    roundRect(ctx, 350, y, 580, 96, 8);
+    ctx.fillStyle = '#091322';
+    ctx.fill();
+    ctx.strokeStyle = COL.vaultTrim;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = COL.textMain;
+    ctx.font = 'bold 14px "Segoe UI", sans-serif';
+    ctx.fillText(
+      'TIME: ' +
+        state.elapsedTime.toFixed(1) +
+        's   ·   COMPRESSIONS: ' +
+        (s.compressions || 0) +
+        '   ·   PERFECT PUMPS: ' +
+        (s.perfectPumps || 0),
+      640,
+      y + 36
+    );
+    ctx.fillStyle = COL.textMuted;
+    ctx.font = '14px "Segoe UI", sans-serif';
+    ctx.fillText(
+      'VALVE SWITCHES: ' +
+        (s.valveSwitches || 0) +
+        '   ·   EMP PULSES: ' +
+        (s.empHits || 0) +
+        '   ·   FRACTURE HITS: ' +
+        (s.fractureHits || 0),
+      640,
+      y + 68
+    );
+  }
+
+  function renderPhaseWin(ctx, state, mouse) {
+    const C = CB.CONSTANTS;
+    const COL = C.COLORS;
+    ctx.fillStyle = 'rgba(4, 10, 18, 0.84)';
+    ctx.fillRect(0, 0, C.CANVAS_WIDTH, C.CANVAS_HEIGHT);
+
+    roundRect(ctx, 300, 145, 680, 425, 14);
+    ctx.fillStyle = '#0c1c2e';
+    ctx.fill();
+    ctx.strokeStyle = COL.successGreen;
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = COL.successGreen;
+    ctx.font = 'bold 15px "Segoe UI", sans-serif';
+    ctx.fillText('FORGE TEMPERATURES SUSTAINED', 640, 192);
+
+    ctx.fillStyle = COL.textMain;
+    ctx.font = 'bold 34px "Segoe UI", sans-serif';
+    const isLevelEnd = state.currentPhaseNumber % 6 === 0;
+    ctx.fillText(
+      isLevelEnd ? 'LEVEL ' + state.currentLevelNumber + ' COMPLETE!' : 'PHASE ' + state.currentPhaseNumber + ' / 30 COMPLETE',
+      640,
+      238
+    );
+
+    ctx.fillStyle = COL.cryoFrost;
+    ctx.font = '16px "Segoe UI", sans-serif';
+    ctx.fillText(state.phaseConfig ? state.phaseConfig.name : '', 640, 272);
+
+    renderStatsBlock(ctx, state, 302);
+
+    const buttons = getPhaseWinButtons();
+    for (let i = 0; i < buttons.length; i++) {
+      drawButton(ctx, buttons[i], mouse);
+    }
+  }
+
+  function renderGameWin(ctx, state, mouse) {
+    const C = CB.CONSTANTS;
+    const COL = C.COLORS;
+    ctx.fillStyle = 'rgba(4, 10, 18, 0.9)';
+    ctx.fillRect(0, 0, C.CANVAS_WIDTH, C.CANVAS_HEIGHT);
+
+    roundRect(ctx, 270, 130, 740, 460, 14);
+    ctx.fillStyle = '#0d1f33';
+    ctx.fill();
+    ctx.strokeStyle = COL.forgeCore;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = COL.forgeCore;
+    ctx.font = 'bold 16px "Segoe UI", sans-serif';
+    ctx.fillText('ALL 5 CRYOGENIC VAULTS · ALL 30 PHASES STABILIZED', 640, 182);
+
+    ctx.fillStyle = COL.textMain;
+    ctx.font = 'bold 42px "Segoe UI", sans-serif';
+    ctx.fillText('CRYO BELLOWS MASTERED!', 640, 238);
+
+    ctx.fillStyle = COL.cryoCyan;
+    ctx.font = '16px "Segoe UI", sans-serif';
+    ctx.fillText('Every linked forge hearth across the Core Chamber is burning steady.', 640, 276);
+
+    renderStatsBlock(ctx, state, 315);
+
+    const buttons = getGameWinButtons();
+    for (let i = 0; i < buttons.length; i++) {
+      drawButton(ctx, buttons[i], mouse);
+    }
+  }
+
+  function renderGameOver(ctx, state, mouse) {
+    const C = CB.CONSTANTS;
+    const COL = C.COLORS;
+    ctx.fillStyle = 'rgba(12, 4, 8, 0.86)';
+    ctx.fillRect(0, 0, C.CANVAS_WIDTH, C.CANVAS_HEIGHT);
+
+    roundRect(ctx, 300, 145, 680, 425, 14);
+    ctx.fillStyle = '#1b111d';
+    ctx.fill();
+    ctx.strokeStyle = COL.dangerRed;
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = COL.dangerRed;
+    ctx.font = 'bold 15px "Segoe UI", sans-serif';
+    ctx.fillText('CONTAINMENT FAILURE · PHASE ' + state.currentPhaseNumber + ' / 30', 640, 192);
+
+    ctx.fillStyle = COL.textMain;
+    ctx.font = 'bold 36px "Segoe UI", sans-serif';
+    ctx.fillText('VAULT LOST', 640, 238);
+
+    ctx.fillStyle = '#fda4af';
+    ctx.font = 'bold 16px "Segoe UI", sans-serif';
+    ctx.fillText(state.loseReason || 'Forge stabilization failed.', 640, 274);
+
+    renderStatsBlock(ctx, state, 304);
+
+    const buttons = getGameOverButtons();
+    for (let i = 0; i < buttons.length; i++) {
+      drawButton(ctx, buttons[i], mouse);
+    }
+  }
+
   function getActiveButtons(state) {
     const S = CB.CONSTANTS.SCREENS;
     if (state.screen === S.TITLE) return getTitleButtons();
     if (state.screen === S.PHASE_SELECT) return getPhaseSelectButtons(state);
     if (state.screen === S.PAUSED) return getPauseButtons();
+    if (state.screen === S.PHASE_WIN) return getPhaseWinButtons();
+    if (state.screen === S.GAME_WIN) return getGameWinButtons();
+    if (state.screen === S.GAME_OVER) return getGameOverButtons();
     return [];
   }
 
@@ -227,6 +397,9 @@
     if (state.screen === S.TITLE) renderTitleScreen(ctx, state, mouse);
     else if (state.screen === S.PHASE_SELECT) renderPhaseSelect(ctx, state, mouse);
     else if (state.screen === S.PAUSED) renderPauseOverlay(ctx, state, mouse);
+    else if (state.screen === S.PHASE_WIN) renderPhaseWin(ctx, state, mouse);
+    else if (state.screen === S.GAME_WIN) renderGameWin(ctx, state, mouse);
+    else if (state.screen === S.GAME_OVER) renderGameOver(ctx, state, mouse);
   }
 
   CB.Overlays = {
